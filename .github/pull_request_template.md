@@ -22,6 +22,7 @@ For Ayu, capture each theme you changed (Ayu Light, Ayu Dark, Ayu Mirage): the a
 ## How it was tested
 
 - [ ] `npm run typecheck`
+- [ ] `npm test`
 - [ ] `npm run generate` leaves no diff
 - [ ] Tried in a real bb (a dev instance, not the bb you work in)
 - bb version: <!-- bb --version -->
