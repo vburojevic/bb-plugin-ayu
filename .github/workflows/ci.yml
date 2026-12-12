@@ -39,6 +39,8 @@ jobs:
         run: npm ci
       - name: Typecheck
         run: npm run typecheck
+      - name: Test
+        run: npm test
       - name: Generated themes are in sync
         run: |
           npm run generate
