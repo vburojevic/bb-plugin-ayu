@@ -9,7 +9,8 @@
   "scripts": {
     "generate": "node scripts/generate-themes.mjs",
     "screenshots": "node scripts/generate-screenshots.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test test/*.test.mjs"
   },
   "bb": {
     "name": "Ayu",
