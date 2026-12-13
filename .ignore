@@ -2,6 +2,7 @@
 # (minus dist/ and node_modules/) and turns any word that looks like a class
 # into CSS in dist/app.css. These folders hold agent skill docs and CI config,
 # not frontend code; scanning them added about 22 KB of unused utilities.
-# ripgrep reads this file too, but it skips hidden folders by default anyway.
+# ripgrep reads this file too: a plain search already skips hidden folders, but
+# `rg --hidden` now skips these two as well (add --no-ignore-dot to include them).
 .claude/
 .github/
