@@ -4,7 +4,7 @@
 
 <p align="center">
 <a href="https://github.com/vburojevic/bb-plugin-ayu/releases/latest"><img src="https://img.shields.io/github/v/release/vburojevic/bb-plugin-ayu?style=flat-square&color=57606a&label=release" alt="Latest release"></a>
-<img src="https://img.shields.io/badge/bb-%E2%89%A50.49-57606a?style=flat-square" alt="Requires bb 0.49 or later">
+<img src="https://img.shields.io/badge/bb-%E2%89%A50.51-57606a?style=flat-square" alt="Requires bb 0.51 or later">
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-57606a?style=flat-square" alt="MIT license"></a>
 <a href="https://github.com/get-bb/marketplace"><img src="https://img.shields.io/badge/BB%20Community-marketplace-57606a?style=flat-square" alt="Listed in the BB Community marketplace"></a>
 </p>
@@ -178,7 +178,7 @@ flowchart TD
   gen --> css["themes/*.css"]
   gen --> pal["generated/palettes.ts"]
   css --> bb["bb: Settings → Appearance, bb theme set"]
-  pal --> panel["Settings → Ayu panel (app.tsx)"]
+  pal --> panel["Settings → Ayu panel (panel.tsx)"]
   pal --> cli["bb ayu CLI (server.ts)"]
   panel -- "Apply: rpc to bb.sdk.theme.set" --> bb
 ```
@@ -195,7 +195,8 @@ generated/palettes.ts         generated resolved palettes (do not edit)
 themes-meta.ts                plain shared data (theme ids/names/variants)
 server.ts                     rpc (active theme, switch via bb.sdk.theme),
                               realtime signal, `bb ayu` CLI
-app.tsx                       the Settings-page panel, vendored shadcn components
+app.tsx                       frontend entry: registers the panel, loaded lazily
+panel.tsx                     the Settings-page panel, vendored shadcn components
 scripts/generate-screenshots.mjs   the README images, rendered from the above
 ```
 

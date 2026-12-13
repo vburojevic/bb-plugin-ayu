@@ -11,19 +11,65 @@
 //
 // Palette data itself never crosses rpc: `generated/palettes.ts` is a plain
 // module, so the frontend bundles it directly.
-import { defineRpcContract, type BbPluginApi } from "@get-bb/plugin-sdk";
-import { z } from "zod";
+import {
+  defineRpcContract,
+  type BbPluginApi,
+  type StandardSchemaV1,
+} from "@get-bb/plugin-sdk";
 import { AYU_PALETTES, AYU_VARIANTS, type AyuVariant } from "./generated/palettes";
 import { AYU_THEMES } from "./themes-meta";
 
+// The two rpc shapes are small enough to validate by hand. bb accepts any
+// Standard Schema, and zod was most of the server bundle (about 200 KB of
+// 218 KB) for these two checks.
+type Parsed<T> = { value: T } | { issue: string };
+
+function schema<T>(parse: (value: unknown) => Parsed<T>): StandardSchemaV1<T, T> {
+  return {
+    "~standard": {
+      version: 1,
+      vendor: "bb-plugin-ayu",
+      validate: (value) => {
+        const parsed = parse(value);
+        return "issue" in parsed
+          ? { issues: [{ message: parsed.issue }] }
+          : { value: parsed.value };
+      },
+    },
+  };
+}
+
+const nullInput = schema<null>((value) =>
+  value === null ? { value: null } : { issue: "Expected null" },
+);
+
+/**
+ * `{ themeId: string }`. `strict` rejects any other key (zod's `.strict()`);
+ * otherwise other keys are dropped, as a plain `z.object` does.
+ */
+function themeIdObject(strict: boolean) {
+  return schema<{ themeId: string }>((value) => {
+    if (typeof value !== "object" || value === null || Array.isArray(value)) {
+      return { issue: "Expected an object" };
+    }
+    const { themeId, ...rest } = value as Record<string, unknown>;
+    if (typeof themeId !== "string") return { issue: "themeId: expected a string" };
+    const extra = Object.keys(rest);
+    if (strict && extra.length > 0) {
+      return { issue: `Unrecognized key(s): ${extra.join(", ")}` };
+    }
+    return { value: { themeId } };
+  });
+}
+
 export const rpcContract = defineRpcContract({
   activeTheme: {
-    input: z.null(),
-    output: z.object({ themeId: z.string() }),
+    input: nullInput,
+    output: themeIdObject(false),
   },
   setTheme: {
-    input: z.object({ themeId: z.string() }).strict(),
-    output: z.object({ themeId: z.string() }),
+    input: themeIdObject(true),
+    output: themeIdObject(false),
   },
 });
 
