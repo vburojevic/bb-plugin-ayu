@@ -1,7 +1,7 @@
 {
   "sdkMajor": 0,
   "sdkVersion": "0.6.255",
-  "artifactFormatVersion": 1,
+  "artifactFormatVersion": 2,
   "pluginId": "ayu",
   "pluginVersion": "0.3.1",
   "builtWith": {
@@ -9,10 +9,19 @@
     "pluginSdkVersion": "0.6.255"
   },
   "runtimeSlots": [
+    "pluginSdkApp"
+  ],
+  "chunks": [
+    "chunks/chunk-6NMHP6WS.js",
+    "chunks/chunk-VHOZTOZC.js"
+  ],
+  "entryChunks": [
+    "chunks/chunk-VHOZTOZC.js"
+  ],
+  "chunkRuntimeSlots": [
     "classVarianceAuthority",
     "clsx",
     "jsxRuntime",
-    "pluginSdkApp",
     "react",
     "reactDom",
     "sonner",
