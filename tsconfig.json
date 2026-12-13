@@ -25,7 +25,6 @@
     "app.tsx",
     "panel.tsx",
     "components",
-    "lib",
-    "hooks"
+    "lib"
   ]
 }
